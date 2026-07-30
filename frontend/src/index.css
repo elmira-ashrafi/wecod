@@ -1,0 +1,291 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: Noora;
+  font-weight: 200;
+  font-display: swap;
+  src: url("/fonts/noora-extralight.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: Noora;
+  font-weight: 300;
+  font-display: swap;
+  src: url("/fonts/noora-light.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: Noora;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/noora-regular.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: Noora;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/noora-bold.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: Noora;
+  font-weight: 800;
+  font-display: swap;
+  src: url("/fonts/noora-extrabold.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: Noora;
+  font-weight: 900;
+  font-display: swap;
+  src: url("/fonts/noora-black.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: Bitsumis;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/bitsumis.ttf") format("truetype");
+}
+
+@layer base {
+  * {
+    scrollbar-width: none;
+  }
+
+  html {
+    direction: rtl;
+  }
+
+  html,
+  body {
+    background-color: #ffffff;
+    font-family: var(--font-noora);
+  }
+
+  h1,
+  h2,
+  h3,
+  .tile-title {
+    font-family: var(--font-noora);
+    letter-spacing: 0;
+    text-wrap: balance;
+    font-weight: 800;
+  }
+
+  h3 {
+    font-weight: 800;
+  }
+}
+
+@theme {
+  --breakpoint-lg: 992px;
+  --font-noora: "Noora", "Tahoma", sans-serif;
+  --font-bitsumis: "Bitsumis", "Noora", sans-serif;
+  --dropbox-color: #f39200;
+  --dropbox-btn-size: 90px;
+  --dropbox-left: calc(var(--dropbox-btn-size) / -6);
+  --dropbox-bottom: 50%;
+  --dropbox-transform: translate(calc(50vw - var(--dropbox-btn-size) / 3), 50%);
+
+  --nav-tile-gap: 10px;
+}
+
+/* Keep bento geometry physical (not mirrored) while text stays RTL */
+.nav-shell {
+  direction: ltr;
+}
+
+.nav-shell .tile-link,
+.nav-shell .tile-title {
+  direction: rtl;
+  text-align: right;
+}
+
+/* Desktop bento (matches Dropbox brand.dropbox.com) */
+.nav-tile {
+  position: absolute;
+  padding: 0;
+}
+
+.nav-tile-1 {
+  height: calc(50% + var(--dropbox-btn-size) / 2 - var(--nav-tile-gap));
+  left: var(--nav-tile-gap);
+  top: var(--nav-tile-gap);
+  width: calc(20% - var(--nav-tile-gap) * 2);
+  transform-origin: 100% 100%;
+}
+
+.nav-tile-2 {
+  height: calc(50% - var(--dropbox-btn-size) / 2 - var(--nav-tile-gap) * 2);
+  left: 20%;
+  top: var(--nav-tile-gap);
+  width: calc(30% + var(--dropbox-btn-size) / 2);
+  transform-origin: 0% 100%;
+}
+
+.nav-tile-3 {
+  height: calc(50% + var(--dropbox-btn-size) / 2 - var(--nav-tile-gap));
+  right: 20%;
+  top: var(--nav-tile-gap);
+  width: calc(30% - var(--dropbox-btn-size) / 2 - var(--nav-tile-gap));
+  transform-origin: 0% 100%;
+}
+
+.nav-tile-4 {
+  height: calc(50% - var(--dropbox-btn-size) / 2 - var(--nav-tile-gap) * 2);
+  right: var(--nav-tile-gap);
+  top: var(--nav-tile-gap);
+  width: calc(20% - var(--nav-tile-gap) * 2);
+  transform-origin: 0% 100%;
+}
+
+.nav-tile-5 {
+  height: calc(50% - var(--dropbox-btn-size) / 2 - var(--nav-tile-gap) * 2);
+  left: var(--nav-tile-gap);
+  bottom: var(--nav-tile-gap);
+  width: calc(20% - var(--nav-tile-gap) * 2);
+  transform-origin: 100% 0%;
+}
+
+.nav-tile-6 {
+  height: calc(50% + var(--dropbox-btn-size) / 2 - var(--nav-tile-gap));
+  left: 20%;
+  bottom: var(--nav-tile-gap);
+  width: calc(30% - var(--dropbox-btn-size) / 2 - var(--nav-tile-gap));
+  transform-origin: 100% 0%;
+}
+
+.nav-tile-7 {
+  height: calc(50% - var(--dropbox-btn-size) / 2 - var(--nav-tile-gap) * 2);
+  right: 20%;
+  bottom: var(--nav-tile-gap);
+  width: calc(30% + var(--dropbox-btn-size) / 2);
+  transform-origin: 0% 0%;
+}
+
+.nav-tile-8 {
+  height: calc(50% + var(--dropbox-btn-size) / 2 - var(--nav-tile-gap));
+  right: var(--nav-tile-gap);
+  bottom: var(--nav-tile-gap);
+  width: calc(20% - var(--nav-tile-gap) * 2);
+  transform-origin: 0% 0%;
+}
+
+.tile-title {
+  font-size: min(2.75vw - 6px, 1.375vw + 15px);
+  line-height: 1.15;
+}
+
+.tile-link {
+  padding: 23px;
+}
+
+.section-copy {
+  direction: rtl;
+  text-align: right;
+  font-family: var(--font-noora);
+}
+
+.section-copy .headline {
+  font-weight: 900;
+  line-height: 1.35;
+}
+
+.section-copy .body-text {
+  font-weight: 400;
+  line-height: 1.85;
+}
+
+.intro-copy {
+  direction: rtl;
+  text-align: right;
+  font-family: var(--font-noora);
+}
+
+.font-bitsumis {
+  font-family: var(--font-bitsumis);
+}
+
+@media screen and (max-width: 991px) {
+  :root {
+    --dropbox-btn-size: 64px;
+    --dropbox-transform: translate(-50%, calc(-50dvh - var(--dropbox-btn-size) * 3 / -8));
+    --dropbox-left: 50%;
+    --dropbox-bottom: calc(var(--dropbox-btn-size) / -8);
+
+    --nav-tile-gap: 5px;
+  }
+
+  /* Dropbox mobile: 4-row staggered grid around the bottom-center logo */
+  .nav-tile-1 {
+    height: calc(25% - var(--nav-tile-gap) * 2);
+    width: calc(50% - var(--dropbox-btn-size) / 2 - var(--nav-tile-gap) * 2);
+  }
+
+  .nav-tile-2 {
+    top: var(--nav-tile-gap);
+    left: initial;
+    right: var(--nav-tile-gap);
+    width: calc(50% + var(--dropbox-btn-size) / 2 - var(--nav-tile-gap));
+    height: calc(25% - var(--nav-tile-gap) * 2);
+    transform-origin: 0% 100%;
+  }
+
+  .nav-tile-3 {
+    height: calc(25% - var(--dropbox-btn-size) / 2 - var(--nav-tile-gap));
+    width: calc(50% + var(--dropbox-btn-size) / 2 - var(--nav-tile-gap));
+    top: 25%;
+    right: initial;
+    left: var(--nav-tile-gap);
+    transform-origin: 100% 100%;
+  }
+
+  .nav-tile-4 {
+    left: initial;
+    right: var(--nav-tile-gap);
+    height: calc(25% + var(--dropbox-btn-size) / 2);
+    width: calc(50% - var(--dropbox-btn-size) / 2 - var(--nav-tile-gap) * 2);
+    transform-origin: 0% 100%;
+    top: 25%;
+  }
+
+  .nav-tile-5 {
+    top: initial;
+    height: calc(25% + var(--dropbox-btn-size) / 2);
+    width: calc(50% - var(--dropbox-btn-size) / 2 - var(--nav-tile-gap) * 2);
+    transform-origin: 100% 0%;
+    bottom: 25%;
+  }
+
+  .nav-tile-6 {
+    width: calc(50% + var(--dropbox-btn-size) / 2 - var(--nav-tile-gap));
+    left: initial;
+    right: var(--nav-tile-gap);
+    height: calc(25% - var(--dropbox-btn-size) / 2 - var(--nav-tile-gap));
+    transform-origin: 0% 0%;
+    bottom: 25%;
+  }
+
+  .nav-tile-7 {
+    right: initial;
+    left: var(--nav-tile-gap);
+    height: calc(25% - var(--nav-tile-gap) * 2);
+    width: calc(50% + var(--dropbox-btn-size) / 2 - var(--nav-tile-gap));
+    transform-origin: 100% 0%;
+  }
+
+  .nav-tile-8 {
+    height: calc(25% - var(--nav-tile-gap) * 2);
+    width: calc(50% - var(--dropbox-btn-size) / 2 - var(--nav-tile-gap) * 2);
+  }
+
+  .tile-title {
+    font-size: 24px;
+  }
+
+  .tile-link {
+    padding: 17px 14px 17px 17px;
+  }
+}
