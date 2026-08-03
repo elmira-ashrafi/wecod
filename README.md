@@ -4,6 +4,103 @@
 
 The repository also includes a Laravel 12 backend scaffold for future API or CMS integration. The live product experience lives in `frontend/`.
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Wecod.ashrafisolutions.com-orange?style=for-the-badge)](https://Wecod.ashrafisolutions.com)
+
+**Live Site:** [https://Wecod.ashrafisolutions.com](https://Wecod.ashrafisolutions.com)
+
+### Screenshots
+
+![WeCod homepage — scroll-driven bento grid with eight service tiles](docs/screenshots/homepage-bento-grid.png)
+
+---
+
+## Production Infrastructure
+
+WeCod is deployed in production at [https://Wecod.ashrafisolutions.com](https://Wecod.ashrafisolutions.com), serving the pre-built React SPA to visitors worldwide. Traffic enters through Cloudflare's proxied edge network, terminates TLS on the host Nginx layer, and is forwarded to a Docker container that serves static assets with Nginx — no Apache or PHP runtime is involved in the live deployment.
+
+| Layer | Component | Role |
+|---|---|---|
+| **1 — Edge** | Cloudflare (proxied DNS, orange cloud) | CDN caching, DDoS protection, SSL termination at edge, hides origin IP |
+| **2 — Origin** | Host Nginx (on server OS, **not** in Docker) | Domain routing by `server_name`, `proxy_pass` to mapped container port, Let's Encrypt / Certbot SSL in Full (Strict) mode |
+| **3 — Runtime** | Docker container | WeCod SPA runs Nginx on port 80 serving the static Vite build; other containers on the same host may run Apache + PHP (Laravel) or other stacks |
+
+| Detail | Value |
+|---|---|
+| Live site | [https://Wecod.ashrafisolutions.com](https://Wecod.ashrafisolutions.com) |
+| Container host port | Dedicated mapped host port → container `:80` |
+| Runtime in container | Nginx :80 serving static React SPA (`frontend/dist`) |
+| Framework / stack | React 19 + TypeScript + Vite 6 |
+| Webhooks / external callbacks | None |
+
+### Architecture Overview
+
+```mermaid
+flowchart TB
+    Client[Browser / Client]
+
+    subgraph Cloudflare["Cloudflare (Proxied DNS — Orange Cloud)"]
+        CFEdge[Cloudflare Edge Network<br/>CDN · DDoS Protection · SSL]
+        CFProxy[Reverse Proxy<br/>Hides origin IP]
+    end
+
+    subgraph Host["Production Server (Host OS)"]
+        Nginx[Nginx Web Server<br/>Host-level — NOT in Docker<br/>:80 / :443]
+        Certbot[Certbot / Let's Encrypt<br/>SSL on host Nginx]
+
+        subgraph Docker["Docker Engine"]
+            subgraph ContainerA["Container: wecod<br/>mapped host port → container :80"]
+                NginxA[Nginx<br/>Serves static SPA build]
+                StaticA[React SPA Assets<br/>index.html · JS · CSS · fonts]
+            end
+
+            subgraph ContainerB["Container: afghanpro<br/>host :8081 → container :80"]
+                ApacheB[Apache 2.4<br/>Listens on :80]
+                PHPB[PHP 8.2 + Laravel 12]
+            end
+        end
+    end
+
+    Client -->|HTTPS| CFEdge
+    CFEdge --> CFProxy
+    CFProxy -->|HTTPS Full Strict| Nginx
+    Nginx -->|Wecod.ashrafisolutions.com<br/>proxy_pass mapped host port| NginxA
+    Nginx -->|afghanpro.ashrafisolutions.com<br/>proxy_pass localhost:8081| ApacheB
+    NginxA --> StaticA
+    ApacheB --> PHPB
+    Certbot -->|Issues & renews certs| Nginx
+```
+
+### Request Flow
+
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant CF as Cloudflare
+    participant NX as Host Nginx
+    participant DK as Docker (mapped port)
+    participant NG as Nginx :80
+    participant SPA as Static SPA Assets
+
+    C->>CF: HTTPS request (Wecod.ashrafisolutions.com)
+    CF->>CF: CDN cache check · DDoS filter · SSL
+    CF->>NX: Forward to origin (CF-Connecting-IP, X-Forwarded-Proto)
+    NX->>NX: Match domain → proxy_pass mapped host port
+    NX->>DK: HTTP via host port mapping
+    DK->>NG: Route to container port 80
+    NG->>SPA: Serve index.html or static asset
+    SPA-->>NG: Asset response
+    NG-->>DK: HTTP response
+    DK-->>NX: Response
+    NX-->>CF: HTTPS response
+    CF-->>C: Deliver to client
+```
+
+**Cloudflare** — All domains use proxied DNS (orange cloud). Traffic passes through Cloudflare's edge network for caching, DDoS mitigation, and SSL before reaching the origin. Headers such as `CF-Connecting-IP` and `X-Forwarded-Proto` preserve the real client address and original protocol for the host Nginx layer.
+
+**Host Nginx** — Nginx runs directly on the server operating system, not inside Docker. It routes each domain to the correct container via `server_name` and `proxy_pass` to a mapped host port (e.g. `Wecod.ashrafisolutions.com` → dedicated host port). SSL certificates from Let's Encrypt / Certbot are managed at this layer in Full (Strict) mode alongside Cloudflare.
+
+**Docker + Nginx (static SPA)** — WeCod runs in an isolated container with a published host port mapped to container port 80. Inside, Nginx listens on port 80 and serves the pre-built React SPA from `frontend/dist`, falling back to `index.html` for client-side routes. Unlike PHP/Laravel containers on the same server — such as the AfghanPro app on port 8081 with Apache and PHP — this container has no Apache or PHP runtime; it delivers only static files.
+
 ---
 
 ## Project overview
