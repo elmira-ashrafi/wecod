@@ -1,6 +1,6 @@
 # WeCod
 
-**WeCod** (وی‌کد) is a Persian, right-to-left digital agency portfolio built as a single-page React application. The experience is inspired by the [Dropbox Brand Guidelines](https://brand.dropbox.com/) interaction pattern: a scroll-driven bento grid of eight service tiles that animate into place, then expand into full-screen detail views with FLIP transitions.
+**WeCod** (وی‌کد) is a Persian, right-to-left digital agency portfolio built as a single-page React application.interaction pattern: a scroll-driven bento grid of eight service tiles that animate into place, then expand into full-screen detail views with FLIP transitions.
 
 The repository also includes a Laravel 12 backend scaffold for future API or CMS integration. The live product experience lives in `frontend/`.
 
